@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Eco Movilidad CTG — Reporta y Encuentra Rutas</title>
+
+  <!-- Fuente Google -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tus estilos -->
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Hoja de estilos Leaflet -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+</head>
+
+<body>
+  <!-- Todo lo visible va aquí dentro -->
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="#home">Eco Movilidad CTG</a>
+      <nav class="nav" id="mainNav">
+        <a href="#reportar">Reportar Incidente</a>
+        <a href="#mapa">Mapa de Incidencias</a>
+        <a href="#rutas">Rutas Alternas</a>
+        <a href="#contacto" class="btn-outline">Contacto</a>
+      </nav>
+      <button class="menu-toggle" id="menuToggle" aria-label="Menú">☰</button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="home" class="hero">
+    <div class="container hero-inner">
+      <div class="hero-left">
+        <h1>Reporta incidentes y encuentra rutas alternas en Cartagena</h1>
+        <p>Eco Movilidad CTG te permite informar huecos, trancones y bloqueos en las vías y encontrar caminos alternativos en tiempo real.</p>
+        <div class="cta-row">
+          <a class="btn-primary" href="#mapa">Ver mapa de incidencias</a>
+          <a class="btn-ghost" href="#reportar">Reportar incidente</a>
+        </div>
+      </div>
+      <aside class="hero-right">
+        <div class="hero-card">
+          <ul>
+            <li>🟢 <strong>Reporta</strong> huecos, trancones y bloqueos</li>
+            <li>🟢 <strong>Visualiza</strong> el mapa con incidentes actuales</li>
+            <li>🟢 <strong>Descubre</strong> rutas alternas recomendadas</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- REPORTAR INCIDENTE -->
+  <section id="reportar" class="section container">
+    <h2>Reportar Incidente</h2>
+    <p>Ayuda a mejorar la movilidad en Cartagena informando problemas en las vías.</p>
+    <form id="contactForm" class="form">
+      <input name="name" placeholder="Tu nombre" required>
+      <input name="email" placeholder="Correo" type="email" required>
+      <select name="tipo" required>
+        <option value="">Tipo de incidente</option>
+        <option value="hueco">Hueco en la vía</option>
+        <option value="trancón">Trancón</option>
+        <option value="bloqueo">Bloqueo</option>
+        <option value="otro">Otro</option>
+      </select>
+      <textarea name="msg" placeholder="Descripción y ubicación" rows="4" required></textarea>
+      <button type="submit" class="btn-primary">Enviar Reporte</button>
+      <div id="formMsg" class="form-msg" aria-live="polite"></div>
+    </form>
+  </section>
+
+  <!-- MAPA DE INCIDENCIAS -->
+  <section id="mapa" class="section container">
+    <h2>Mapa de Incidencias</h2>
+    <p>Visualiza en tiempo real los incidentes reportados por la comunidad.</p>
+
+    <div id="mapid"></div>
+  </section>
+
+  <!-- RUTAS ALTERNAS -->
+  <section id="rutas" class="section alt container">
+    <h2>Rutas Alternas</h2>
+    <p>Descubre caminos alternativos para evitar los trancones y bloqueos.</p>
+    <div class="cards-grid">
+      <div class="card">Ruta 1 — Centro ⇄ Bocagrande</div>
+      <div class="card">Ruta 2 — Crespo ⇄ Zona Industrial</div>
+      <div class="card">Ruta 3 — Manga ⇄ La Matuna</div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section id="contacto" class="section container">
+    <h2>Contacto</h2>
+    <p>¿Tienes sugerencias o quieres colaborar con Eco Movilidad CTG?</p>
+    <form id="contactForm2" class="form">
+      <input name="name" placeholder="Nombre" required>
+      <input name="email" placeholder="Correo" type="email" required>
+      <textarea name="msg" placeholder="Tu mensaje" rows="4" required></textarea>
+      <button type="submit" class="btn-primary">Enviar</button>
+      <div id="formMsg2" class="form-msg" aria-live="polite"></div>
+    </form>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2025 Eco Movilidad CTG — Plataforma comunitaria para la movilidad sostenible de Cartagena</p>
+    </div>
+  </footer>
+
+  <!-- Scripts al final del body -->
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  <script src="script.js"></script>
+  <script src="mapa.js"></script>
+</body>
+</html>

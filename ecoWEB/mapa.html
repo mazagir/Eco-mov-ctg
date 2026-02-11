@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prueba mapa Leaflet</title>
+
+  <!-- CSS Leaflet -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+    }
+    #mapid {
+      width: 100%;
+      height: 100%; /* ocupa toda la ventana */
+    }
+  </style>
+</head>
+<body>
+  <div id="mapid"></div>
+
+  <!-- JS Leaflet -->
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+  <script>
+    // Este código se ejecuta cuando el navegador carga todo
+    document.addEventListener('DOMContentLoaded', function() {
+      // Crea el mapa centrado en Cartagena
+      var map = L.map('mapid').setView([10.391049, -75.479426], 13);
+
+      // Añade la capa base
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap contributors'
+      }).addTo(map);
+
+      // Marcadores de prueba
+      var incidencias = [
+        { tipo:'Hueco', coords:[10.393, -75.479], desc:'Hueco grande en la Av. Pedro de Heredia' },
+        { tipo:'Trancón', coords:[10.401, -75.484], desc:'Trancón en Bocagrande' },
+        { tipo:'Bloqueo', coords:[10.389, -75.512], desc:'Bloqueo temporal sector Manga' }
+      ];
+
+      incidencias.forEach(function(i){
+        L.marker(i.coords).addTo(map)
+          .bindPopup('<b>' + i.tipo + '</b><br>' + i.desc);
+      });
+    });
+  </script>
+</body>
+</html>
